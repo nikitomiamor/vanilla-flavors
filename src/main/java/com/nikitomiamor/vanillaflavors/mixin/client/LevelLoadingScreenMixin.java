@@ -24,7 +24,7 @@ public abstract class LevelLoadingScreenMixin extends Screen {
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void vanillaFlavors$drawTitle(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void vanillaFlavors$drawTitle(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         Component title = LoadingTitle.get();
         if (title == null || !VanillaFlavorsConfig.get().loadingTitles) return;
         ChunkLoadStatusView statusView = this.loadTracker.statusView();

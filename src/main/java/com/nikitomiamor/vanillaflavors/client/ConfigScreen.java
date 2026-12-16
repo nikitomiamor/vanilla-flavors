@@ -145,10 +145,9 @@ public final class ConfigScreen {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor graphics, int index, int y, int x, int width, int height,
-                                       int mouseX, int mouseY, boolean hovered, float delta) {
+        public void extractRenderState(GuiGraphicsExtractor graphics, int index, int y, int x, int width, int height, boolean hovered) {
             sync();
-            super.extractRenderState(graphics, index, y, x, width, height, mouseX, mouseY, hovered, delta);
+            super.extractRenderState(graphics, index, y, x, width, height, hovered);
         }
 
         private void sync() {

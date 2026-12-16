@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(AvatarRenderer.class)
 public abstract class AvatarRendererMixin {
-    @Inject(method = "renderHand", at = @At(value = "INVOKE",
+    @Inject(method = "submitHand", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModelPart(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;)V"))
     private void vanillaFlavors$twistedArm(PoseStack poseStack, SubmitNodeCollector collector, int light, Identifier skin,
                                          ModelPart arm, boolean sleeve, CallbackInfo ci) {

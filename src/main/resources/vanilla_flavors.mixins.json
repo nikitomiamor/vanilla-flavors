@@ -37,7 +37,6 @@
     "client.MinecraftMixin",
     "client.OptionsCloudsMixin",
     "client.OptionsMixin",
-    "client.RenderPipelinesMixin",
     "client.ShaderManagerMixin",
     "client.CloudRendererMixin",
     "client.SkyRendererMixin",

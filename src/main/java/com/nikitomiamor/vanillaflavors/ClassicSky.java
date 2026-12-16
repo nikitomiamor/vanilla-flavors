@@ -27,8 +27,11 @@ public final class ClassicSky {
         }
     }
 
+    /** Draw the deep blue lower sky this frame. */
     public static boolean drawLowerSky;
-    public static boolean drawingLowerSky;
+    /** Skip the fog-colored occluder 26.4 draws over the bottom half of the sky. */
+    public static boolean hideOccluder;
+    /** Height of the lower sky relative to the camera (the horizon height of the level). */
     public static float lowerSkyOffset;
     public static final Vector4f LOWER_SKY_COLOR = new Vector4f();
 

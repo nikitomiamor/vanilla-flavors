@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class FogRendererMixin {
     @Inject(method = "setupFog", at = @At("HEAD"))
     private void vanillaFlavors$resetFlag(Camera camera, int renderDistance, DeltaTracker deltaTracker, float darkenAmount,
-                                        ClientLevel level, CallbackInfoReturnable<FogData> cir) {
+                                        ClientLevel level, boolean shouldCreateBossFog, CallbackInfoReturnable<FogData> cir) {
         BetaFog.atmospheric = false;
         BetaFog.ceiling = level.dimensionType().hasCeiling();
     }
