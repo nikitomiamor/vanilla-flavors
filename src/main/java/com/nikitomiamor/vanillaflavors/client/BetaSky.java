@@ -26,8 +26,10 @@ public final class BetaSky {
     private BetaSky() {}
 
     /**
-     * Swaps the biome's hue for the beta one and keeps what the game did to it: time of day, rain, thunder
-     * and lightning all scale or gray the color, so the ratio per channel carries them over.
+     * Swaps the biome's color for the beta one and keeps what the game did to it. Time of day multiplies the
+     * color and rain and thunder blend it toward its own gray, so the game's result is sky = a * base + b * gray(base)
+     * per channel. Fitting a and b from the biome color and the result, then applying them to the beta color, grays
+     * it in the rain the same way instead of bringing the hue back.
      */
     public static Vector3fc apply(ClientLevel level, BlockPos pos, Vector3fc sky) {
         Biome biome = level.getBiome(pos).value();
@@ -39,11 +41,23 @@ public final class BetaSky {
         float r = (beta >> 16 & 255) / 255.0F;
         float g = (beta >> 8 & 255) / 255.0F;
         float b = (beta & 255) / 255.0F;
-        return new Vector3f(scale(sky.x(), r, base.x()), scale(sky.y(), g, base.y()), scale(sky.z(), b, base.z()));
+        float baseMean = (base.x() + base.y() + base.z()) / 3.0F;
+        float skyMean = (sky.x() + sky.y() + sky.z()) / 3.0F;
+        float dx = base.x() - baseMean, dy = base.y() - baseMean, dz = base.z() - baseMean;
+        float variance = dx * dx + dy * dy + dz * dz;
+        float baseGray = gray(base.x(), base.y(), base.z());
+        if (variance < 1.0E-6F || baseGray < 1.0E-4F) return sky;
+        float a = (dx * (sky.x() - skyMean) + dy * (sky.y() - skyMean) + dz * (sky.z() - skyMean)) / variance;
+        float offset = (skyMean - a * baseMean) * gray(r, g, b) / baseGray;
+        return new Vector3f(channel(a, r, offset), channel(a, g, offset), channel(a, b, offset));
     }
 
-    private static float scale(float sky, float beta, float base) {
-        return base < 0.001F ? sky : Math.min(1.0F, sky * beta / base);
+    private static float gray(float r, float g, float b) {
+        return r * 0.3F + g * 0.59F + b * 0.11F;
+    }
+
+    private static float channel(float a, float beta, float offset) {
+        return Math.clamp(a * beta + offset, 0.0F, 1.0F);
     }
 
     /** BiomeGenBase.getSkyColorByTemp, the same in every overworld biome. */
