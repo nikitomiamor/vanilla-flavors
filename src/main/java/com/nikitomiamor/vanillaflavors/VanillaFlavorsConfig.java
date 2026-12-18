@@ -66,7 +66,7 @@ public final class VanillaFlavorsConfig {
     @Group("graphics")
     public boolean betaFog = true;
     /** Daytime sky color; shown first in the Sky tab. */
-    public ClassicSky.ColorStyle skyColorStyle = ClassicSky.ColorStyle.BIOME;
+    public ClassicSky.ColorStyle skyColorStyle = ClassicSky.ColorStyle.BETA;
     @Group("sky")
     public boolean skyClouds = true;
     @Group("sky")
@@ -103,7 +103,7 @@ public final class VanillaFlavorsConfig {
             }
         }
         if (config == null) config = new VanillaFlavorsConfig();
-        if (config.skyColorStyle == null) config.skyColorStyle = ClassicSky.ColorStyle.BIOME;
+        if (config.skyColorStyle == null) config.skyColorStyle = ClassicSky.ColorStyle.BETA;
         instance = config;
         save(); // writes any missing new fields to the file
         return config;

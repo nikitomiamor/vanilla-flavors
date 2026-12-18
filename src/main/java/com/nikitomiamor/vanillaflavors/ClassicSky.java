@@ -6,8 +6,10 @@ import org.joml.Vector4f;
 
 /** Values shared between the sky mixins (render thread only). */
 public final class ClassicSky {
-    /** Daytime sky color: by biome (Alpha 1.2+) or one of the fixed colors from Classic. */
+    /** Daytime sky color: by temperature noise (Alpha 1.2 - Beta 1.7.3), by biome (Beta 1.8+) or one of the fixed colors from Classic. */
     public enum ColorStyle {
+        /** Worked out per position in {@link com.nikitomiamor.vanillaflavors.client.BetaSky}. */
+        BETA(null),
         BIOME(null),
         CLASSIC(new Vector3f(0x99 / 255F, 0xCC / 255F, 1F)),
         EARLY_CLASSIC(new Vector3f(0x7F / 255F, 0xCC / 255F, 1F)),

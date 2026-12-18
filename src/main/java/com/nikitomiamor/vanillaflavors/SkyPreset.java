@@ -17,7 +17,8 @@ public enum SkyPreset {
     INFDEV_20100227(ColorStyle.INFDEV, true, true, false, false, true, false, false),
     INFDEV_20100313(ColorStyle.CLASSIC, true, true, true, false, true, false, false),
     INFDEV_20100618(ColorStyle.CLASSIC, true, true, false, false, true, true, true),
-    ALPHA_1_2(ColorStyle.BIOME, true, true, false, true, true, true, true),
+    ALPHA_1_2(ColorStyle.BETA, true, true, false, true, true, true, true),
+    BETA_1_8(ColorStyle.BIOME, true, true, false, true, true, true, true),
     V1_10(ColorStyle.BIOME, true, true, false, true, true, false, false),
     V1_21_11(ColorStyle.BIOME, true, true, false, true, false, false, false),
     V26_4(ColorStyle.BIOME, true, true, false, true, false, false, true);

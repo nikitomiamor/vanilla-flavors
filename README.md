@@ -14,7 +14,7 @@ A Fabric mod for Minecraft 26.4 that brings back classic flavors of vanilla: thi
 
 **Sky**
 - Version presets that follow the sky's history, from Cave Game to 26.4; changing any option switches to Custom
-- Sky color: by biome, Classic (#99CCFF), early Classic (#7FCCFF) or the pure blue of early Infdev with bright white clouds
+- Sky color: by temperature noise like Alpha 1.2 to Beta 1.7.3 (lavender in cold spots, cyan in warm ones), by biome, Classic (#99CCFF), early Classic (#7FCCFF) or the pure blue of early Infdev with bright white clouds
 - Toggles for clouds, sun and moon, flat sky model, sunrise and sunset glow, sunsets ignoring weather, deep blue lower sky and the lower sky hiding the sun and moon
 
 **Animations**

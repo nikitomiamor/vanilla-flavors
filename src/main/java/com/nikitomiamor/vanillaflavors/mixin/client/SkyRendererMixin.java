@@ -4,12 +4,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.nikitomiamor.vanillaflavors.ClassicSky;
 import com.nikitomiamor.vanillaflavors.VanillaFlavorsConfig;
+import com.nikitomiamor.vanillaflavors.client.BetaSky;
 import com.nikitomiamor.vanillaflavors.client.LowerSky;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.world.level.MoonPhase;
+import net.minecraft.world.level.dimension.DimensionType;
 import org.joml.Vector3fc;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,7 +31,11 @@ public abstract class SkyRendererMixin {
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void vanillaFlavors$classicSky(ClientLevel level, float partialTick, Camera camera, SkyRenderState state, CallbackInfo ci) {
         VanillaFlavorsConfig config = VanillaFlavorsConfig.get();
-        state.skyColor = config.skyColorStyle.apply(state.skyColor);
+        if (config.skyColorStyle == ClassicSky.ColorStyle.BETA && state.skybox == DimensionType.Skybox.OVERWORLD) {
+            state.skyColor = BetaSky.apply(level, camera.blockPosition(), state.skyColor);
+        } else {
+            state.skyColor = config.skyColorStyle.apply(state.skyColor);
+        }
         if (!config.sunriseGlow) state.sunriseAndSunsetColor = new Vector4f(0.0F);
 
         // the same horizon the game used until 26.3: y 63, or the bottom of the world in superflat
